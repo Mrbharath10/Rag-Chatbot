@@ -4,18 +4,25 @@ from typing import Dict, List, Optional
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env", override=True)
 
 api_key = os.getenv("GEMINI_API_KEY")
 
-client = genai.Client(api_key=api_key)
+client = genai.Client(
+    api_key=api_key,
+    http_options=types.HttpOptions(
+        timeout=20000,
+        retry_options=types.HttpRetryOptions(attempts=1),
+    ),
+)
 
-# Ordered by availability and speed; falls back automatically on transient 503/429
+# Ordered by speed & reliability; falls back immediately on transient 503/429
 GEMINI_MODELS = [
+    "gemini-3.1-flash-lite",
     "gemini-3.8-flash",
     "gemini-3.7-flash",
-    "gemini-3.1-flash-lite",
     "gemini-3.6-flash",
 ]
 

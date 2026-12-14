@@ -10,19 +10,25 @@ from pydantic import BaseModel, EmailStr, Field
 # -------------------------
 
 class UserCreate(BaseModel):
-    email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
+    email: str = Field(min_length=3, max_length=255)
+    password: str = Field(min_length=4, max_length=128)
     full_name: Optional[str] = Field(default=None, max_length=100)
 
 
 class UserLogin(BaseModel):
-    email: EmailStr
+    email: str = Field(min_length=3, max_length=255)
     password: str
+
+
+class DemoLoginRequest(BaseModel):
+    role: str = Field(default="user", pattern="^(user|admin)$")
+    create_fake: bool = False
+    full_name: Optional[str] = Field(default=None, max_length=100)
 
 
 class UserResponse(BaseModel):
     id: int
-    email: EmailStr
+    email: str
     role: str
     full_name: Optional[str] = None
     is_active: bool = True
@@ -90,7 +96,7 @@ class AdminStats(BaseModel):
 
 class AdminUserBrief(BaseModel):
     id: int
-    email: EmailStr
+    email: str
     full_name: Optional[str] = None
     role: str
     is_active: bool
@@ -131,7 +137,7 @@ class AdminDocumentBrief(BaseModel):
 
 class AdminUserDetail(BaseModel):
     id: int
-    email: EmailStr
+    email: str
     full_name: Optional[str] = None
     role: str
     is_active: bool

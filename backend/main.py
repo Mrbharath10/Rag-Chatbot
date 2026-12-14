@@ -19,11 +19,16 @@ def _bootstrap_defaults():
     """Ensure a default admin account exists and backfill legacy chunk metadata."""
     db = SessionLocal()
     try:
+        legacy_local_admin = db.query(User).filter(User.email == "admin@rag.local").first()
+        if legacy_local_admin:
+            legacy_local_admin.email = "admin@ragchatbot.com"
+            db.commit()
+
         admin_exists = db.query(User).filter(User.role == "admin").first()
         if not admin_exists:
             default_admin = User(
                 full_name="System Admin",
-                email="admin@rag.local",
+                email="admin@ragchatbot.com",
                 password_hash=hash_password("Admin@1234"),
                 role="admin",
                 is_email_verified=True,
