@@ -1,0 +1,4 @@
+RAG is Retrieval-Augmented Generation.
+
+RAG retrieves relevant information from a knowledge base
+and gives that information to an LLM to generate an answer.
